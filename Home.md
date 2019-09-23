@@ -1,9 +1,5 @@
-This page documents discussion and design of a Loc-I Integration API
 
-0. Name
--------
-
-Loc-I Integration API
+# Loc-I Integration API
 
 ...
 
@@ -39,8 +35,6 @@ for these purposes.
 ### Future design goals
 
 1.  Federated queries, queries across multiple caches
-
-\
 
 2. User stories
 ---------------
@@ -101,244 +95,18 @@ API - full power of Loc-I and the Linked Data features
 
 #### Core Integration API endpoints
 
-+------------+------------+------------+------------+------------+------------+------------+
-| Endpoints  | User story | Priority   | HTTP       | Parameters | Expected   | Notes      |
-|            |            |            |            |            | response   |            |
-|            |            | (1 =       |            |            |            |            |
-|            |            | highest    |            |            |            |            |
-|            |            | priority,  |            |            |            |            |
-|            |            | 3=lowest)  |            |            |            |            |
-+============+============+============+============+============+============+============+
-| ~~https:// | 2          | 1          | GET        | uri={lociU | List of    | Prefer     |
-| api.loci.c |            |            |            | ri}        | URIs       | 'location' |
-| at/v1/obje |            |            |            |            | denoting   | rather     |
-| ct/contain |            |            |            | Areas='Tru | things     | than       |
-| s~~        |            |            |            | e'         | that       | 'object'   |
-|            |            |            |            |            | contains   | as it is   |
-| https://ap |            |            |            | includePer | lociUri    | consistent |
-| i.loci.cat |            |            |            | centage='T | locationTh | with the   |
-| /v1/locati |            |            |            | rue'       | ing        | definition |
-| on/contain |            |            |            |            |            | e.g.       |
-| s          |            |            |            | ~~FullCont |            | prov:Locat |
-|            |            |            |            | ainment='F |            | ion        |
-|            |            |            |            | alse'~~    |            |            |
-|            |            |            |            |            |            | Prefer     |
-|            |            |            |            | page={page |            | exclusive  |
-|            |            |            |            | num}       |            | contains.  |
-|            |            |            |            |            |            |            |
-|            |            |            |            | offset={of |            |            |
-|            |            |            |            | fsetnum}   |            |            |
-|            |            |            |            |            |            |            |
-|            |            |            |            | limit={num |            |            |
-|            |            |            |            | results}   |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| ~~<span    | 2          | 1          | GET        | uri={lociU | List of    | For        |
-| class="nol |            |            |            | ri}        | URIs       | partial    |
-| ink">https |            |            |            |            | denoting   | and full   |
-| ://api.loc |            |            |            | Areas='Tru | things     | contains/w |
-| i.cat</spa |            |            |            | e'         | that       | ithins     |
-| n>/v1/obje |            |            |            |            | overlaps   |            |
-| ct/overlap |            |            |            | includePer | lociUri    |            |
-| s~~        |            |            |            | centage='T | locationTh |            |
-|            |            |            |            | rue'       | ing        |            |
-| <span      |            |            |            |            |            |            |
-| class="nol |            |            |            | FullContai |            |            |
-| ink">https |            |            |            | nment='Fal |            |            |
-| ://api.loc |            |            |            | se'        |            |            |
-| i.cat/v1/l |            |            |            |            |            |            |
-| ocation/ov |            |            |            | page={page |            |            |
-| erlaps</sp |            |            |            | num}       |            |            |
-| an>        |            |            |            |            |            |            |
-|            |            |            |            | offset={of |            |            |
-|            |            |            |            | fsetnum}   |            |            |
-|            |            |            |            |            |            |            |
-|            |            |            |            | limit={num |            |            |
-|            |            |            |            | results}   |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| ~~<span    | 2          | 1          | GET        | uri={lociU | List of    | Prefer     |
-| class="nol |            |            |            | ri}        | URIs       | exclusive  |
-| ink">https |            |            |            |            | denoting   | within.    |
-| ://api.loc |            |            |            | Areas='Tru | things     |            |
-| i.cat</spa |            |            |            | e'         | that are   |            |
-| n>/v1/obje |            |            |            |            | within     |            |
-| cts/within |            |            |            | includePer | lociUri    |            |
-| ~~         |            |            |            | centage='T | locationTh |            |
-|            |            |            |            | rue'       | ing        |            |
-| <span      |            |            |            |            |            |            |
-| class="nol |            |            |            | page={page |            |            |
-| ink"><span |            |            |            | num}       |            |            |
-| class="nol |            |            |            |            |            |            |
-| ink">https |            |            |            | offset={of |            |            |
-| ://api.loc |            |            |            | fsetnum}   |            |            |
-| i.cat</spa |            |            |            |            |            |            |
-| n></span>/ |            |            |            | limit={num |            |            |
-| v1/locatio |            |            |            | results}   |            |            |
-| n/within   |            |            |            |            |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| ~~<span    | 2          | 1          | GET        | <span      | Descriptio | Describe   |
-| class="nol |            |            |            | class="nol | n          | query to   |
-| ink"><span |            |            |            | ink">uri={ | of the     | the triple |
-| class="nol |            |            |            | lociUri}</ | ~~object~~ | store      |
-| ink">https |            |            |            | span>      | resource   |            |
-| ://api.loc |            |            |            |            | denoted by |            |
-| i.cat</spa |            |            |            |            | the        |            |
-| n>/v1/obje |            |            |            |            | lociUri.   |            |
-| ct</span>~ |            |            |            |            | This could |            |
-| ~          |            |            |            |            | be an      |            |
-|            |            |            |            |            | instance   |            |
-| <span      |            |            |            |            | of         |            |
-| class="nol |            |            |            |            | (geo:Featu |            |
-| ink"><span |            |            |            |            | re         |            |
-| class="nol |            |            |            |            | or         |            |
-| ink">https |            |            |            |            | prov:Locat |            |
-| ://api.loc |            |            |            |            | ion)       |            |
-| i.cat</spa |            |            |            |            | or         |            |
-| n>/v1/reso |            |            |            |            | loci:Links |            |
-| urce</span |            |            |            |            | et         |            |
-| >          |            |            |            |            |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| <span      | \          | ?          | GET        | page={page | List of    | Might be   |
-| class="nol |            |            |            | num}       | URIs       | an easy    |
-| ink"><span |            |            |            |            | denoting   | endpoint   |
-| class="nol |            |            |            | offset={of | things     | to         |
-| ink">https |            |            |            | fsetnum}   | that       | implement  |
-| ://api.loc |            |            |            |            | are of     |            |
-| i.cat</spa |            |            |            | limit={num | type       |            |
-| n>/v1/loca |            |            |            | results}   | geo:Featur |            |
-| tions</spa |            |            |            |            | e          |            |
-| n>         |            |            |            |            | or         |            |
-|            |            |            |            |            | prov:Locat |            |
-|            |            |            |            |            | ion        |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| <span      | \          | ?          | GET        | page={page | List of    | Might be   |
-| class="nol |            |            |            | num}       | URIs       | an easy    |
-| ink"><span |            |            |            |            | denoting   | endpoint   |
-| class="nol |            |            |            | offset={of | things     | to         |
-| ink">https |            |            |            | fsetnum}   | that are   | implement  |
-| ://api.loc |            |            |            |            | of type    |            |
-| i.cat</spa |            |            |            | limit={num | loci:Links |            |
-| n>/v1/link |            |            |            | results}   | et         |            |
-| sets</span |            |            |            |            |            |            |
-| >          |            |            |            |            |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| <span      | \          | ?          | GET        | page={page | List of    | Might be   |
-| class="nol |            |            |            | num}       | URIs       | an easy    |
-| ink"><span |            |            |            |            | denoting   | endpoint   |
-| class="nol |            |            |            | offset={of | things     | to         |
-| ink">https |            |            |            | fsetnum}   | that are   | implement  |
-| ://api.loc |            |            |            |            | of type    |            |
-| i.cat</spa |            |            |            | limit={num | loci:Datas |            |
-| n>/v1/data |            |            |            | results}   | et         |            |
-| sets</span |            |            |            |            |            |            |
-| >          |            |            |            |            |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| ~~<span    | 1          | 2          | GET        | name={quer | Query by   | **Option   |
-| class="nol |            |            |            | y          | text       | 1.** Could |
-| ink"><span |            |            |            | text}      | (multiple  | implement  |
-| class="nol |            |            |            |            | fields)    | this as a  |
-| ink">https |            |            |            | dataset={d | for a      | sparql     |
-| ://api.loc |            |            |            | ataset     | location   | regex      |
-| i.cat</spa |            |            |            | name, e.g. | (geospatia | query if   |
-| n>/v1/obje |            |            |            | asgs2016}  | l          | harmonised |
-| ct/find-by |            |            |            |            | feature)   | to         |
-| -name</spa |            |            |            |            |            | prefLabels |
-| n>~~       |            |            |            |            |            | for all    |
-|            |            |            |            |            |            | names.     |
-| <span      |            |            |            |            |            | Requires   |
-| class="nol |            |            |            |            |            | work to    |
-| ink"><span |            |            |            |            |            | harmonise  |
-| class="nol |            |            |            |            |            | how labels |
-| ink">https |            |            |            |            |            | are        |
-| ://api.loc |            |            |            |            |            | represente |
-| i.cat</spa |            |            |            |            |            | d.         |
-| n>/v1/loca |            |            |            |            |            |            |
-| tion/find- |            |            |            |            |            | **Option   |
-| by-name</s |            |            |            |            |            | 2.**       |
-| pan>       |            |            |            |            |            | Implement  |
-|            |            |            |            |            |            | this as a  |
-|            |            |            |            |            |            | sparql     |
-|            |            |            |            |            |            | regex      |
-|            |            |            |            |            |            | query on   |
-|            |            |            |            |            |            | the        |
-|            |            |            |            |            |            | multiple   |
-|            |            |            |            |            |            | text label |
-|            |            |            |            |            |            | fields.    |
-|            |            |            |            |            |            | Hackish    |
-|            |            |            |            |            |            | option to  |
-|            |            |            |            |            |            | option-1.  |
-|            |            |            |            |            |            |            |
-|            |            |            |            |            |            | **Option   |
-|            |            |            |            |            |            | 3.** Else, |
-|            |            |            |            |            |            | might need |
-|            |            |            |            |            |            | to think   |
-|            |            |            |            |            |            | about      |
-|            |            |            |            |            |            | indexing   |
-|            |            |            |            |            |            | this       |
-|            |            |            |            |            |            | elsewhere  |
-|            |            |            |            |            |            | e.g.       |
-|            |            |            |            |            |            | elasticsea |
-|            |            |            |            |            |            | rch.       |
-+------------+------------+------------+------------+------------+------------+------------+
-| ~~<span    | 1          | 3          | GET        | lat={lat}  | Query by   | Handy but  |
-| class="nol |            |            |            |            | point for  | might      |
-| ink"><span |            |            |            | long={long | a location | require a  |
-| class="nol |            |            |            | }          | (geospatia | spatial db |
-| ink">https |            |            |            |            | l          | engine to  |
-| ://api.loc |            |            |            | filter={da | feature)   | return     |
-| i.cat</spa |            |            |            | taset      |            | answers    |
-| n>/v1/obje |            |            |            | name eg.   |            |            |
-| ct/find-by |            |            |            | asgs2016}  |            |            |
-| -point</sp |            |            |            | (optional) |            |            |
-| an>~~      |            |            |            |            |            |            |
-|            |            |            |            |            |            |            |
-| <span      |            |            |            |            |            |            |
-| class="nol |            |            |            |            |            |            |
-| ink"><span |            |            |            |            |            |            |
-| class="nol |            |            |            |            |            |            |
-| ink">https |            |            |            |            |            |            |
-| ://api.loc |            |            |            |            |            |            |
-| i.cat</spa |            |            |            |            |            |            |
-| n>/v1/loca |            |            |            |            |            |            |
-| tion/find- |            |            |            |            |            |            |
-| by-point</ |            |            |            |            |            |            |
-| span>      |            |            |            |            |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
-| <span      | 1          | 4          | GET        | polygon={p | Query by   | Handy but  |
-| class="nol |            |            |            | }          | polygon    | might      |
-| ink"><span |            |            |            |            | for a      | require a  |
-| class="nol |            |            |            |            | location   | spatial db |
-| ink">https |            |            |            |            | (geospatia | engine to  |
-| ://api.loc |            |            |            |            | l          | return     |
-| i.cat</spa |            |            |            |            | feature)   | answers    |
-| n>/v1/loca |            |            |            |            |            |            |
-| tion/find- |            |            |            |            |            |            |
-| by-polygon |            |            |            |            |            |            |
-| </span>    |            |            |            |            |            |            |
-+------------+------------+------------+------------+------------+------------+------------+
+| Endpoints  | User story | Priority   | HTTP  | Parameters | Expected   | Notes      |
+| ------------ | ------------ | ------------ | ------------ |------------ |------------ |
+| https://api.loci.cat/v1/location/contains | 2 | 1 | GET | uri={lociUri}, Areas='True' includePercentage='True', FullContainment='False', page={page_num}, offset={offsetnum}, limit={numresults}  | List of URIs that contains lociURI |  | |
 
-\
 
 #### Unclear if in Loc-I Integration API {#unclear-if-in-loc-i-integration-api .auto-cursor-target}
 
-+--------------------+--------------------+--------------------+--------------------+
-| Endpoints          | HTTP               | Parameters         | Expected response  |
-+====================+====================+====================+====================+
-| <span              | GET                | from={lociUri}     | Value with the     |
-| class="nolink"><sp |                    |                    | answer of the      |
-| an                 |                    | to={lociUri}       | reapportionment    |
-| class="nolink">htt |                    |                    | function           |
-| ps://api.loci.cat< |                    | value={some value} |                    |
-| /span></span>/v1/o |                    |                    |                    |
-| bject/reapportion  |                    |                    |                    |
-+--------------------+--------------------+--------------------+--------------------+
-| <span              | \                  | \                  | \                  |
-| class="nolink"><sp |                    |                    |                    |
-| an                 |                    |                    |                    |
-| class="nolink">htt |                    |                    |                    |
-| ps://api.loci.cat< |                    |                    |                    |
-| /span>/v1/sparql</ |                    |                    |                    |
-| span>              |                    |                    |                    |
-+--------------------+--------------------+--------------------+--------------------+
+|  Endpoints | HTTP   | Parameters   | Expected Response   |
+| ------------ | ------------ | ------------ | ------------ |
+| https://api.loci.cat/v1/object/reapportion  | GET |  from={lociUri}, to={lociUri}, value={some value}  |  Value with the answer of the reapportionment function  |
+| https://api.loci.cat   |   |   |   |  |
+
 
 ### How do we implement the Integration API?
 
