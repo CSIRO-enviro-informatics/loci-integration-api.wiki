@@ -96,9 +96,11 @@ API - full power of Loc-I and the Linked Data features
 #### Core Integration API endpoints
 
 | Endpoints  | User story | Priority   | HTTP  | Parameters | Expected   | Notes      |
-| ------------ | ------------ | ------------ | ------------ |------------ |------------ |
+| ------------ | ------------ | ------------ | ------------ |------------ |------------ |------------ |
 | https://api.loci.cat/v1/location/contains | 2 | 1 | GET | uri={lociUri}, Areas='True' includePercentage='True', FullContainment='False', page={page_num}, offset={offsetnum}, limit={numresults}  | List of URIs that contains lociURI | | 
-| https://api.loci.cat/v1/location/contains | 2 | 1 | GET | uri={lociUri}, Areas='True' includePercentage='True', FullContainment='False', page={page_num}, offset={offsetnum}, limit={numresults}  | List of URIs that contains lociURI | | 
+| https://api.loci.cat/v1/location/overlap | 2 | 1 | GET | uri={lociUri}, Areas='True', includePercentage='True', FullContainment='False', page={page_num}, offset={offsetnum}, limit={numresults}  | For partial and full contains/withins| | 
+| https://api.loci.cat/v1/location/within| 2 | 1 | GET | uri={lociUri}, Areas='True', includePercentage='True', FullContainment='False', page={page_num}, offset={offsetnum}, limit={numresults}  | For of URIs are within lociURI | |
+| https://api.loci.cat/v1/object or https://api.loci.cat/v1/resource  | 2 | 1 | GET | uri={lociUri} | Description of object denoted by URI could be geoFeature, prov:Location, loci:Linkset, etc | Describe Query to triple store |
 
 #### Unclear if in Loc-I Integration API {#unclear-if-in-loc-i-integration-api .auto-cursor-target}
 
