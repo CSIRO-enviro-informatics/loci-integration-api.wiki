@@ -1,7 +1,6 @@
 
 # Loc-I Integration API
 
-...
 
 1. Goal/scope
 -------------
@@ -37,59 +36,45 @@ for these purposes.
 1.  Federated queries, queries across multiple caches
 
 2. User stories
----------------
 
-  ---------------------------------------------------------------------------------------------------------------------------------------
-  User story 1   lookup location
-  -------------- ------------------------------------------------------------------------------------------------------------------------
-  As a/an...     Enterprise data warehouse manager
+####   User story 1   lookup location
 
-  I want to...   a\) Find spatial identifier(s) for a location (geospatial feature) in my
-                 database denoted by a (i) name (ii) text description (iii) lat/long,
-                 DGGS, or GPS location
+As a/an...     Enterprise data warehouse manager
+
+I want to...  
+
+a) Find spatial identifier(s) for a location (geospatial feature) in my
+database denoted by a (i) name (ii) text description (iii) lat/long,
+DGGS, or GPS location
                  
-                 b) Add location information for a new entry for an observation or data point based on some location description (text)
+b) Add location information for a new entry for an observation or data point based on some location description (text)
 
-  so that...     I can ensure consistency across my data warehouse and provide opportunities to integrate with other data
-  ---------------------------------------------------------------------------------------------------------------------------------------
+so that...     I can ensure consistency across my data warehouse and provide opportunities to integrate with other data
+  
+#### User story 2   correlate with other indexed locations
+  
+As a/an...     Spatial data analyst
 
-\
-
-  -----------------------------------------------------------------------------------------------------------------------------------------------------
-  User story 2   correlate with other indexed locations
-  -------------- --------------------------------------------------------------------------------------------------------------------------------------
-  As a/an...     Spatial data analyst
-
-  I want to...   a\) For a location (geospatial feature) in dataset A find which
-                 location(s) (geospatial feature(s)) from dataset B are contained within
-                 it 
+I want to...   a) For a location (geospatial feature) in dataset A find which location(s) (geospatial feature(s)) from dataset B are contained within it 
                  
-                 b\) map observations/data from one geography (Geofabric) to reporting
-                 units in another geography (ASGS) (reapportionment)
+b) map observations/data from one geography (Geofabric) to reporting
+units in another geography (ASGS) (reapportionment)
                  
-                 c\) For a location (geospatial feature), find related locations
-                 (geospatial feature) within the dataset by some relationship (within,
-                 contains, overlap)
+c) For a location (geospatial feature), find related locations
+(geospatial feature) within the dataset by some relationship (within,
+contains, overlap)
 
-  so that...     I can understand influences from other domains on the location (geospatial feature) I'm interested in and retrieve related locations
-  -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-\
+so that...     I can understand influences from other domains on the location (geospatial feature) I'm interested in and retrieve related locations
 
 3. Issues/concerns 
 -------------------
 
 1. What is deemed as common operations in the Integration API bucket?
 
-2\. Communicating that the Integration API is a complement to the SPARQL
+2. Communicating that the Integration API is a complement to the SPARQL
 API - full power of Loc-I and the Linked Data features
 
-\
-
 4. API design and implementation
---------------------------------
-
-\
 
 ### What do we design and implement as the Integration API?
 
@@ -119,8 +104,6 @@ Since GA and CSIRO teams are familiar with Python, first cut choose a
 Python implementation. Something that can help automate generation of a
 swagger doc/api for things implemented in the Integration API.
 
-\
-
 Action items
 ------------
 
@@ -129,8 +112,6 @@ Clayton) to coordinate the team (Sommer, Ashley (L&W, Dutton Park) Cox,
 Simon (L&W, Clayton) Seaton, Shane (L&W, Black Mountain) ) to work on v1
 development and testing of loci integration API and refactoring of
 appropriate bits of excelerator/iderdown.  </span>
-
-\
 
 References
 ----------
@@ -146,10 +127,3 @@ References
     lookup **<https://www.ato.gov.au/Calculators-and-tools/Business-industry-code-tool/AnzsicCoder.aspx>
 
     1.  e.g. <https://www.ato.gov.au/Calculators-and-tools/Business-industry-code-tool/AnzsicCoder.aspx?s=fish>
-
-\
-
-\
-
-\
-
