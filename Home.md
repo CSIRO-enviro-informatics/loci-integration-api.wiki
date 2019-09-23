@@ -98,7 +98,7 @@ API - full power of Loc-I and the Linked Data features
 | Endpoints  | User story | Priority   | HTTP  | Parameters | Expected   | Notes      |
 | ------------ | ------------ | ------------ | ------------ |------------ |------------ |
 | https://api.loci.cat/v1/location/contains | 2 | 1 | GET | uri={lociUri}, Areas='True' includePercentage='True', FullContainment='False', page={page_num}, offset={offsetnum}, limit={numresults}  | List of URIs that contains lociURI | | 
-
+| https://api.loci.cat/v1/location/contains | 2 | 1 | GET | uri={lociUri}, Areas='True' includePercentage='True', FullContainment='False', page={page_num}, offset={offsetnum}, limit={numresults}  | List of URIs that contains lociURI | | 
 
 #### Unclear if in Loc-I Integration API {#unclear-if-in-loc-i-integration-api .auto-cursor-target}
 
