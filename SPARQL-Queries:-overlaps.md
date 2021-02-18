@@ -13,13 +13,11 @@ SELECT ?o
 WHERE {
     {
         { 
-           ?s1 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;
-           
+           ?s1 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;           
            rdf:predicate geox:transitiveSfOverlap;
            rdf:object ?o  .
         } UNION {
-           ?s2 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;
-           
+           ?s2 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;           
            rdf:predicate geo:sfOverlaps;
            rdf:object ?o  .
         }
@@ -27,8 +25,7 @@ WHERE {
     UNION
     { <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> geox:transitiveSfOverlap ?o }
     UNION
-    { <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> geo:sfOverlaps ?o }
-    
+    { <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> geo:sfOverlaps ?o }    
 }
 GROUP BY ?o
 ```
@@ -47,13 +44,11 @@ SELECT ?o (MAX(?a1) as ?uarea) (MAX(?a2) as ?oarea)
 WHERE {
     {
         { 
-           ?s1 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;
-           
+           ?s1 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;           
            rdf:predicate geox:transitiveSfOverlap;
            rdf:object ?o  .
         } UNION {
-           ?s2 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;
-           
+           ?s2 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;           
            rdf:predicate geo:sfOverlaps;
            rdf:object ?o  .
         }
@@ -71,8 +66,7 @@ WHERE {
         ?o geox:hasAreaM2 ?ha2 .
         ?ha2 geox:inCRS epsg:3577 .
         ?ha2 dt:value ?a2 .
-    }
-    
+    }    
 }
 GROUP BY ?o
 ```
@@ -92,13 +86,11 @@ SELECT ?o (MAX(?a1) as ?uarea) (MAX(?a2) as ?oarea) (MAX(?a3) as ?iarea)
 WHERE {
     {
         { 
-           ?s1 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;
-           
+           ?s1 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;           
            rdf:predicate geox:transitiveSfOverlap;
            rdf:object ?o  .
         } UNION {
-           ?s2 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;
-           
+           ?s2 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;           
            rdf:predicate geo:sfOverlaps;
            rdf:object ?o  .
         }
@@ -121,8 +113,7 @@ WHERE {
         { <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> geo:sfContains ?i }
         UNION 
         {
-            ?s3 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;
-                
+            ?s3 rdf:subject <http://linked.data.gov.au/dataset/asgs2016/meshblock/20686780000> ;                
                 rdf:predicate geo:sfContains ;
                 rdf:object ?i 
         } .
@@ -130,8 +121,7 @@ WHERE {
         { ?o geo:sfContains ?i }
         UNION 
         {
-            ?s4 rdf:subject ?o ;
-                
+            ?s4 rdf:subject ?o ;                
                 rdf:predicate geo:sfContains ;
                 rdf:object ?i 
         } .
@@ -140,8 +130,7 @@ WHERE {
             ?ha3 geox:inCRS epsg:3577 .
             ?ha3 dt:value ?a3 .
         }
-    }
-    
+    }    
 }
 GROUP BY ?o
 ```
