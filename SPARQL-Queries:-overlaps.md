@@ -1,7 +1,7 @@
 
 ## Find overlaps between a MB and a CC (just the rel)
 
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX ipo: <http://purl.org/dc/terms/isPartOf> 
@@ -32,7 +32,7 @@ GROUP BY ?o
 
 ## Find overlaps between a MB and a CC (just area)
 
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX ipo: <http://purl.org/dc/terms/isPartOf> 
@@ -74,7 +74,7 @@ GROUP BY ?o
 ## Find overlaps between a MB and a CC with proportions
 
 
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX ipo: <http://purl.org/dc/terms/isPartOf> 
@@ -134,6 +134,8 @@ WHERE {
 }
 GROUP BY ?o
 ```
+
+Simplified...
 
 ```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
