@@ -134,3 +134,34 @@ WHERE {
 }
 GROUP BY ?o
 ```
+
+```sparql
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dct: <http://purl.org/dc/terms/> 
+PREFIX geox: <http://linked.data.gov.au/def/geox#>
+PREFIX epsg: <http://www.opengis.net/def/crs/EPSG/0/>
+PREFIX dt: <http://linked.data.gov.au/def/datatype/>
+PREFIX asgs16-mb: <http://linked.data.gov.au/dataset/asgs2016/meshblock/>
+SELECT ?targetFeature ?iarea 
+WHERE {
+   #find the overlapping features in the specified linkset
+   ?s1 rdf:subject asgs16-mb:20686780000 ;  
+       rdf:predicate ?spatialPredicate ;
+       rdf:object ?targetFeature  ;
+       dct:isPartOf ?linksetIRI .
+   FILTER(?spatialPredicate = geo:sfOverlap 
+            || ?spatialPredicate = geox:transitiveSfOverlap)
+   #find the contained intersecting sub-features from the source end
+   ?s3 rdf:subject asgs16-mb:20686780000 ;
+       rdf:predicate geo:sfContains ;
+       rdf:object ?intersectingFeature .
+   #find the contained intersecting sub-features from the target end 
+   ?s4 rdf:subject ?targetFeature ;                
+       rdf:predicate geo:sfContains ;
+       rdf:object ?intersectingFeature .
+   #get the actual area value for the intersecting feature in the specified CRS
+   ?intersectingFeature geox:hasAreaM2 [ geox:inCRS epsg:3577 ; dt:value ?iarea ]
+   FILTER(?linksetIRI = <http://linked.data.gov.au/dataset/mb16cc>)
+}
+```
